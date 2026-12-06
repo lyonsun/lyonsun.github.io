@@ -1,7 +1,7 @@
 ---
-title: Hello World
+title: Hello world
 pubDate: 2025-05-15
-description: Have you ever questioned the nature of your reality?
+description: Have you ever questioned the nature of your reality? A first post on why this blog exists and what it will cover.
 tags:
   - introduction
   - writing
