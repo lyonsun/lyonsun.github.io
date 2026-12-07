@@ -33,21 +33,16 @@ const posts = await getPublishedPostsByTag(tag);
         <p class="mb-8 text-stone-600 dark:text-stone-400">
             {posts.length} post{posts.length === 1 ? '' : 's'}
         </p>
-        {
-            posts.length > 0 ? (
-                <div class="grid max-w-[720px] gap-8">
-                    {posts.map((post, index) => (
-                        <PostItem
-                            post={post}
-                            isLast={index === posts.length - 1}
-                        />
-                    ))}
-                </div>
-            ) : (
-                <p class="text-black/60 dark:text-white/60">
-                    No posts found for this tag.
-                </p>
-            )
-        }
+        {posts.length > 0 ? (
+            <div class="grid max-w-[720px] gap-8">
+                {posts.map((post, index) => (
+                    <PostItem post={post} isLast={index === posts.length - 1} />
+                ))}
+            </div>
+        ) : (
+            <p class="text-black/60 dark:text-white/60">
+                No posts found for this tag.
+            </p>
+        )}
     </PageSection>
 </Layout>

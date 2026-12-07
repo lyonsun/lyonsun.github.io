@@ -26,15 +26,11 @@ const bottomTextClasses =
         : 'self-end p-4 text-black/60 hover:text-black/70 dark:text-white/60 dark:hover:text-white/70';
 ---
 
-<section
-    class="bg-gradient-to-br from-cyan-50 to-fuchsia-100 px-0 sm:px-20 dark:bg-gradient-to-br dark:from-slate-900 dark:to-purple-950"
->
+<section class="bg-gradient-to-br from-cyan-50 to-fuchsia-100 px-0 sm:px-20 dark:bg-gradient-to-br dark:from-slate-900 dark:to-purple-950">
     <div class={containerClasses}>
-        {
-            topText && (
-                <p class="p-4 text-black/60 dark:text-white/60">{topText}</p>
-            )
-        }
+        {topText && (
+            <p class="p-4 text-black/60 dark:text-white/60">{topText}</p>
+        )}
         <slot name="top" />
         <div
             class:list={[
@@ -44,13 +40,11 @@ const bottomTextClasses =
         >
             <slot />
         </div>
-        {
-            bottomHref && (
-                <a href={bottomHref} class={bottomTextClasses}>
-                    {bottomText}
-                </a>
-            )
-        }
+        {bottomHref && (
+            <a href={bottomHref} class={bottomTextClasses}>
+                {bottomText}
+            </a>
+        )}
         <slot name="bottom" />
     </div>
 </section>
