@@ -26,12 +26,12 @@ jobs:
           model: opencode/deepseek-v4.1-flash-free
           use_github_token: true
           prompt: |
-            You are reviewing a pull request for a personal portfolio/blog site built with **Astro 6**.
+            You are reviewing a pull request for a personal portfolio/blog site built with **Astro 7**.
 
             # Context
 
             ## Tech stack
-            - Framework: Astro 6
+            - Framework: Astro 7
             - Styling: Tailwind CSS v4 (via @tailwindcss/vite plugin)
             - Language: TypeScript (strict mode)
             - Content: Markdown blog posts with Zod-validated frontmatter
