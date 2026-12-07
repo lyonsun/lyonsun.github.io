@@ -1,0 +1,80 @@
+name: Content quality
+
+# Deterministic frontmatter checks for blog posts. Kept out of review.yml so the
+# gates never depend on the LLM reviewer.
+
+on:
+  pull_request:
+    paths:
+      - "src/content/posts/**"
+      - ".github/scripts/validate-content.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Per-ref so two open pull requests never cancel each other's validation
+  group: content-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # Full history so origin/<base_ref> resolves for the PR diff
+          fetch-depth: 0
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "26"
+      - name: Detect changed posts
+        id: changed
+        env:
+          # Never interpolate expressions into run: bodies; pass them via env
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            files=$(ls src/content/posts/*.md)
+          else
+            files=$(git diff --name-only --diff-filter=AM "origin/$BASE_REF...HEAD" -- src/content/posts | grep -E '\.md$' || true)
+          fi
+          echo "Posts to validate: ${files:-<none>}"
+          # Only publish the output when there is something to validate, so no
+          # blank line leaks into files and the empty guard below stays exact
+          if [ -n "$files" ]; then
+            {
+              echo 'files<<CONTENT_FILES'
+              echo "$files"
+              echo 'CONTENT_FILES'
+            } >> "$GITHUB_OUTPUT"
+          fi
+      - name: Validate frontmatter
+        if: steps.changed.outputs.files != ''
+        env:
+          CONTENT_FILES: ${{ steps.changed.outputs.files }}
+        run: |
+          # Read one path per line into an array so filenames containing spaces
+          # or quotes survive intact (no word splitting), then validate in a
+          # single run so findings from every file are reported together
+          files=()
+          while IFS= read -r file; do
+            if [ -n "$file" ]; then
+              files+=("$file")
+            fi
+          done <<< "$CONTENT_FILES"
+          # Never fall through to "no arguments": the script would then
+          # validate the whole corpus instead of this pull request's posts
+          if [ ${#files[@]} -eq 0 ]; then
+            echo 'No changed posts to validate.'
+            exit 0
+          fi
+          node .github/scripts/validate-content.mjs "${files[@]}"
+      - name: Nothing to validate
+        if: steps.changed.outputs.files == ''
+        run: echo 'No changed posts in this pull request.'

@@ -8,7 +8,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "validate:content": "node .github/scripts/validate-content.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.18",
