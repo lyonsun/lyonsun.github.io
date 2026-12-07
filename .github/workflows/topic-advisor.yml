@@ -13,7 +13,7 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     env:
-      AI_MODEL: ${{ vars.AI_MODEL || 'llama-3.3-70b-versatile' }}
+      AI_MODEL: ${{ vars.GROQ_MODEL || 'openai/gpt-oss-120b' }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
