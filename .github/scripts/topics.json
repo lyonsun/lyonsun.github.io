@@ -156,5 +156,61 @@
     "rationale": "As software development cycles become shorter, optimizing ci/cd pipelines is crucial for faster deployment and improved productivity. This post provides actionable tips and real-world examples.",
     "tags": ["ci-cd", "pipeline", "optimization"],
     "usedAt": "2026-07-29"
+  },
+  {
+    "slug": "incremental-ssg-edge-functions",
+    "title": "Incremental static site generation with edge functions",
+    "angle": "Show how to combine incremental SSG builds with edge‑runtime functions to serve fresh content instantly while keeping build times low, including cache‑busting strategies and CDN config.",
+    "rationale": "Developers are moving static sites to edge platforms, but lack concrete guidance on merging incremental builds with edge logic; this fills that practical gap.",
+    "tags": ["performance-optimization", "frontend", "architecture"],
+    "usedAt": null
+  },
+  {
+    "slug": "zero-downtime-db-migrations",
+    "title": "Zero‑downtime database schema migrations using feature flags",
+    "angle": "Walk through a pattern that couples migration scripts with feature‑flag gating, covering versioned schemas, back‑fill strategies, and rollback safety nets.",
+    "rationale": "Schema changes remain a production pain point; the feature‑flag approach is gaining traction and needs a detailed, step‑by‑step example.",
+    "tags": ["databases", "ci/cd", "devops"],
+    "usedAt": null
+  },
+  {
+    "slug": "secure-secret-management-serverless",
+    "title": "Secure secret management in serverless CI/CD pipelines",
+    "angle": "Compare secret‑store options (AWS Secrets Manager, Vault, SOPS) and demonstrate a pipeline that injects secrets at runtime without persisting them in build artifacts.",
+    "rationale": "Serverless pipelines expose new attack surfaces, and teams need a vetted, reproducible method to keep secrets safe.",
+    "tags": ["security", "ci/cd", "devops"],
+    "usedAt": null
+  },
+  {
+    "slug": "ddd-graphql-apis",
+    "title": "Applying domain‑driven design patterns to GraphQL APIs",
+    "angle": "Map DDD building blocks (entities, aggregates, bounded contexts) onto GraphQL schema design, resolver layering, and query authorization.",
+    "rationale": "GraphQL adoption is high, yet many teams struggle with maintaining domain integrity; this post bridges DDD theory with GraphQL practice.",
+    "tags": ["api-design", "design-patterns", "architecture"],
+    "usedAt": null
+  },
+  {
+    "slug": "llm-augmented-pair-programming",
+    "title": "LLM‑augmented pair programming: workflow and tooling",
+    "angle": "Describe a concrete workflow where an LLM acts as a silent third partner, integrated via VS Code extensions, with prompts for suggestion, validation, and test generation during live coding sessions.",
+    "rationale": "Pair programming remains valuable, and engineers are experimenting with LLMs as assistants; a practical guide will help adopt the pattern responsibly.",
+    "tags": ["llm", "tooling", "frontend"],
+    "usedAt": null
+  },
+  {
+    "slug": "automated-performance-regression",
+    "title": "Automated performance regression testing with synthetic monitoring",
+    "angle": "Set up synthetic probes that capture key performance metrics on each PR, integrate thresholds into CI, and use visual diff tools to surface regressions early.",
+    "rationale": "Performance regressions are often missed until production; synthetic monitoring in CI is emerging and needs a hands‑on tutorial.",
+    "tags": ["testing", "performance-optimization", "ci/cd"],
+    "usedAt": null
+  },
+  {
+    "slug": "reproducible-devcontainers",
+    "title": "Tooling for reproducible local development environments with devcontainers",
+    "angle": "Explain how to author, version, and share devcontainer definitions, handle secrets, and integrate with VS Code Remote Containers to guarantee identical setups across teams.",
+    "rationale": "Inconsistent dev environments waste time; devcontainers are now stable, and a detailed guide will accelerate adoption.",
+    "tags": ["tooling", "editor-workflows", "devops"],
+    "usedAt": null
   }
 ]
