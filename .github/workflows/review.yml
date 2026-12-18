@@ -22,6 +22,11 @@ jobs:
         env:
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.BLOG_WRITER_PAT }}
+          # The action installs the latest opencode CLI at runtime; v2.6.x
+          # broke `opencode github run` ("Unexpected positional argument:
+          # run"). Pin to the last version verified in CI (2026-12-16).
+          # Remove once the action supports v2.6.
+          VERSION: v2.5.1
         with:
           model: opencode/deepseek-v4.1-flash-free
           use_github_token: true
