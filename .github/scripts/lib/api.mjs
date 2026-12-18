@@ -7,9 +7,12 @@ export async function callAIWithRetry({
     systemPrompt,
     userPrompt,
     temperature = 0.5,
-    maxTokens = 2048,
+    maxTokens = 4096,
 }) {
     const MAX_RETRIES = 3;
+    const MAX_TOKENS_CEILING = 8192;
+
+    let tokenBudget = maxTokens;
 
     for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
         const controller = new AbortController();
@@ -29,7 +32,7 @@ export async function callAIWithRetry({
                         { role: 'user', content: userPrompt },
                     ],
                     temperature,
-                    max_tokens: maxTokens,
+                    max_tokens: tokenBudget,
                 }),
                 signal: controller.signal,
             });
@@ -64,7 +67,36 @@ export async function callAIWithRetry({
             }
 
             const data = await response.json();
-            return data.choices[0].message.content.trim();
+            const choice = data?.choices?.[0];
+            const content = choice?.message?.content;
+
+            if (typeof content !== 'string') {
+                throw new Error(
+                    `AI API response has no choices[0].message.content (finish_reason: ${choice?.finish_reason ?? 'unknown'})`,
+                );
+            }
+
+            if (choice.finish_reason === 'content_filter') {
+                throw new Error(
+                    'AI response blocked by content filter: finish_reason "content_filter"',
+                );
+            }
+
+            if (choice.finish_reason === 'length') {
+                // The model was cut off mid-output; a larger budget may finish it
+                if (attempt < MAX_RETRIES) {
+                    tokenBudget = Math.min(tokenBudget * 2, MAX_TOKENS_CEILING);
+                    console.warn(
+                        `Response truncated at max_tokens, retrying with ${tokenBudget} tokens (attempt ${attempt}/${MAX_RETRIES})...`,
+                    );
+                    continue;
+                }
+                throw new Error(
+                    `AI response truncated: finish_reason "length" after ${content.length} chars (max_tokens ${tokenBudget})`,
+                );
+            }
+
+            return content.trim();
         } catch (err) {
             clearTimeout(timeoutId);
             if (
