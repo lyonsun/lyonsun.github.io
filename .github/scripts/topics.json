@@ -156,5 +156,61 @@
     "rationale": "As software development cycles become shorter, optimizing ci/cd pipelines is crucial for faster deployment and improved productivity. This post provides actionable tips and real-world examples.",
     "tags": ["ci-cd", "pipeline", "optimization"],
     "usedAt": "2026-07-29"
+  },
+  {
+    "slug": "context-aware-code-suggestions-llm",
+    "title": "Context-aware code suggestions with LLMs in IDEs",
+    "angle": "Explore how to integrate LLMs into IDEs to provide suggestions that respect the current project context, including file‑level semantics and recent edits.",
+    "rationale": "Developers are eager for smarter autocomplete beyond line‑by‑line completion; showing a concrete integration path meets that demand now.",
+    "tags": ["ai", "llm", "tooling"],
+    "usedAt": null
+  },
+  {
+    "slug": "detecting-flaky-tests-llm",
+    "title": "Detecting flaky tests in LLM-generated unit suites",
+    "angle": "Describe techniques to identify and mitigate flaky behavior introduced by automatically generated tests, using statistical analysis and rerun strategies.",
+    "rationale": "Automated test generation is rising, but flaky tests erode confidence; a focused guide fills a practical gap.",
+    "tags": ["ai", "llm", "testing"],
+    "usedAt": null
+  },
+  {
+    "slug": "llm-driven-security-scanning",
+    "title": "LLM-driven security scanning in pull requests",
+    "angle": "Show how to hook LLMs into PR checks to flag potential security issues in code changes, with prompt templates and confidence thresholds.",
+    "rationale": "Security reviews are bottlenecks; leveraging LLMs for preliminary scans is timely as more teams adopt AI in DevOps.",
+    "tags": ["ai", "llm", "security", "ci-cd"],
+    "usedAt": null
+  },
+  {
+    "slug": "cost-aware-prompting-llm",
+    "title": "Cost-aware prompting strategies for LLMs",
+    "angle": "Present patterns for reducing token usage—like chunking, caching, and dynamic temperature—while preserving answer quality in engineering tasks.",
+    "rationale": "Rising LLM usage costs make efficiency a hot concern; engineers need actionable tactics now.",
+    "tags": ["ai", "llm", "performance", "ci-cd"],
+    "usedAt": null
+  },
+  {
+    "slug": "event-sourcing-postgresql",
+    "title": "Implementing event sourcing with PostgreSQL for web apps",
+    "angle": "Walk through building an event store on PostgreSQL, handling idempotency, snapshots, and replay for a typical full‑stack app.",
+    "rationale": "Event sourcing is popular but many developers shy away due to perceived complexity; a PostgreSQL‑centric guide lowers the barrier.",
+    "tags": ["architecture", "databases", "performance"],
+    "usedAt": null
+  },
+  {
+    "slug": "graphql-contract-testing",
+    "title": "Contract testing for GraphQL APIs using schema validation",
+    "angle": "Demonstrate how to generate consumer‑driven contract tests from GraphQL schemas and enforce them in CI.",
+    "rationale": "GraphQL adoption is high, yet contract testing remains underexplored; this fills a tooling gap.",
+    "tags": ["testing", "api", "ci-cd"],
+    "usedAt": null
+  },
+  {
+    "slug": "react-lazy-loading-patterns",
+    "title": "Lazy loading patterns for large component trees in React",
+    "angle": "Compare code‑splitting, route‑based loading, and on‑demand component rendering, with metrics on bundle size and time‑to‑interactive.",
+    "rationale": "Performance budgets tighten for SPAs; developers need concrete patterns beyond the basics.",
+    "tags": ["frontend", "performance", "architecture"],
+    "usedAt": null
   }
 ]
