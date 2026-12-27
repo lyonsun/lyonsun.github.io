@@ -156,5 +156,61 @@
     "rationale": "As software development cycles become shorter, optimizing ci/cd pipelines is crucial for faster deployment and improved productivity. This post provides actionable tips and real-world examples.",
     "tags": ["ci-cd", "pipeline", "optimization"],
     "usedAt": "2026-07-29"
+  },
+  {
+    "slug": "llm-feature-flag-evaluation",
+    "title": "Implementing LLM-driven feature flag evaluation",
+    "angle": "How to integrate LLMs into feature‑flag workflows to predict impact, automate rollout decisions, and handle confidence thresholds, with concrete code snippets and trade‑off analysis.",
+    "rationale": "Feature flags are central to modern delivery, and teams are looking for data‑driven ways to reduce risk; LLMs can add predictive power now that APIs are cheap and latency is manageable.",
+    "tags": ["llm", "ci-cd", "testing"],
+    "usedAt": null
+  },
+  {
+    "slug": "llm-mock-data-for-integration-tests",
+    "title": "Using LLMs to generate realistic mock data for integration tests",
+    "angle": "Leverage LLMs to synthesize schema‑aware mock datasets that stay in sync with production models, and compare this approach to traditional factories and fixtures.",
+    "rationale": "Test data maintenance is a chronic pain point, and recent LLM APIs can produce high‑fidelity data on demand, making the technique timely for full‑stack engineers.",
+    "tags": ["llm", "testing", "tooling"],
+    "usedAt": null
+  },
+  {
+    "slug": "llm-serverless-design-patterns",
+    "title": "Design patterns for embedding LLMs in serverless functions",
+    "angle": "Explore patterns such as cold‑start mitigation, request batching, and cost‑aware scaling when running LLM inference in AWS Lambda or Vercel Edge Functions.",
+    "rationale": "Serverless is the default compute model for many teams, yet LLM inference brings unique constraints; a pattern‑focused guide fills a current knowledge gap.",
+    "tags": ["llm", "architecture", "performance"],
+    "usedAt": null
+  },
+  {
+    "slug": "zero-downtime-schema-migrations",
+    "title": "Zero‑downtime schema migrations with feature toggles",
+    "angle": "Combine incremental migrations, backward‑compatible schema changes, and runtime feature toggles to evolve databases without service interruption.",
+    "rationale": "Production databases grow complex, and engineers need a repeatable, low‑risk strategy that aligns with continuous delivery practices.",
+    "tags": ["databases", "ci-cd", "performance"],
+    "usedAt": null
+  },
+  {
+    "slug": "observability-async-job-pipelines",
+    "title": "Observability stack for async job pipelines in Node.js",
+    "angle": "Implement end‑to‑end tracing, metrics, and alerting for background workers using OpenTelemetry, Prometheus, and Grafana, with practical code examples.",
+    "rationale": "Async processing is ubiquitous, yet many teams lack a cohesive observability approach; the rise of OpenTelemetry makes this practical now.",
+    "tags": ["architecture", "performance", "tooling"],
+    "usedAt": null
+  },
+  {
+    "slug": "remote-code-review-culture",
+    "title": "Effective code review culture in remote full‑stack teams",
+    "angle": "Establish async review norms, measurable quality gates, and feedback loops that keep velocity high while maintaining code health across time zones.",
+    "rationale": "Remote work is permanent for many engineers, and a structured review culture directly impacts productivity and morale.",
+    "tags": ["career", "engineering-culture", "testing"],
+    "usedAt": null
+  },
+  {
+    "slug": "progressive-enhancement-data-tables",
+    "title": "Progressive enhancement strategies for complex data tables",
+    "angle": "Layer accessibility, client‑side sorting, virtualization, and server‑side pagination to deliver fast, usable tables on any device.",
+    "rationale": "Data‑heavy UIs remain a performance bottleneck; concrete enhancement techniques help frontend engineers ship responsive tables today.",
+    "tags": ["frontend", "design-patterns", "performance"],
+    "usedAt": null
   }
 ]
