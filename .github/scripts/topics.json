@@ -156,5 +156,61 @@
     "rationale": "As software development cycles become shorter, optimizing ci/cd pipelines is crucial for faster deployment and improved productivity. This post provides actionable tips and real-world examples.",
     "tags": ["ci-cd", "pipeline", "optimization"],
     "usedAt": "2026-07-29"
+  },
+  {
+    "slug": "llm-test-flakiness-evaluation",
+    "title": "Evaluating LLM-generated test suites for flaky detection",
+    "angle": "A step‑by‑step guide to measure flakiness in tests produced by LLMs, comparing statistical heuristics, mutation analysis, and runtime monitoring, and how to feed the results back into prompt tuning.",
+    "rationale": "Flaky tests are a major source of wasted time, and teams are now adopting LLM‑generated tests; providing a concrete evaluation workflow fills a practical gap.",
+    "tags": ["testing", "llm", "performance"],
+    "usedAt": null
+  },
+  {
+    "slug": "llm-iac-security-policies",
+    "title": "Embedding LLM‑driven security policies into IaC pipelines",
+    "angle": "Shows how to prompt LLMs to write policy-as-code snippets for Terraform and CloudFormation, integrate them with policy‑as‑code tools, and validate generated policies with automated tests.",
+    "rationale": "IaC security is a hot focus, and developers need reliable ways to leverage LLMs without introducing policy drift.",
+    "tags": ["security", "llm", "ci-cd"],
+    "usedAt": null
+  },
+  {
+    "slug": "rag-code-refactoring",
+    "title": "Hybrid retrieval‑augmented generation for codebase‑wide refactoring suggestions",
+    "angle": "Combines vector similarity search over a repository with an LLM to produce context‑aware refactorings, detailing prompt design, chunking strategy, and trade‑offs between latency and accuracy.",
+    "rationale": "Large codebases strain pure LLM approaches; a RAG pattern offers a scalable, reproducible solution that engineers can adopt today.",
+    "tags": ["architecture", "llm", "tooling"],
+    "usedAt": null
+  },
+  {
+    "slug": "zero-downtime-schema-migrations",
+    "title": "Zero‑downtime schema migrations with versioned views",
+    "angle": "Describes a pattern that uses versioned database views and trigger swaps to evolve schemas without locking tables, complete with migration scripts and rollback procedures.",
+    "rationale": "Database schema changes remain a production risk; this technique offers a concrete, low‑risk alternative to heavy‑weight online migration tools.",
+    "tags": ["databases", "performance", "architecture"],
+    "usedAt": null
+  },
+  {
+    "slug": "graphql-contract-testing",
+    "title": "Implementing contract testing for GraphQL APIs using schema stitching",
+    "angle": "Explains how to generate consumer‑driven contracts from GraphQL queries, stitch them into a mock server, and integrate the workflow into CI for early breakage detection.",
+    "rationale": "As GraphQL adoption grows, teams lack a mature contract‑testing practice; this post provides a practical, repeatable method.",
+    "tags": ["api", "testing", "frontend"],
+    "usedAt": null
+  },
+  {
+    "slug": "self-hosted-ci-runners-k8s",
+    "title": "Self‑hosting CI runners on Kubernetes for cost‑effective scaling",
+    "angle": "Walks through provisioning, autoscaling, and securing custom CI runners on a K8s cluster, with metrics for cost comparison against managed services.",
+    "rationale": "Rising CI costs push teams to explore self‑hosted options; a K8s‑based solution offers flexibility and immediate savings.",
+    "tags": ["ci-cd", "devops", "performance"],
+    "usedAt": null
+  },
+  {
+    "slug": "pwa-offline-sync-patterns",
+    "title": "Design patterns for progressive web app offline data synchronization",
+    "angle": "Covers conflict‑free replicated data types, background sync, and IndexedDB strategies to keep PWAs consistent across reconnects, with code snippets for each pattern.",
+    "rationale": "Offline reliability is a differentiator for PWAs, yet many developers lack concrete synchronization patterns; this fills that knowledge gap.",
+    "tags": ["frontend", "design-patterns", "performance"],
+    "usedAt": null
   }
 ]
